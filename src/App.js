@@ -1,25 +1,42 @@
-import logo from './logo.svg';
-import './App.css';
+import { Routes, Route, Navigate } from "react-router-dom";
+
+import Login from "./pages/Login";
+import Rooms from "./pages/Rooms";
+import Chat from "./pages/Chat";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+
+    const token = localStorage.getItem("token");
+
+    return (
+        <Routes>
+
+            {/* LOGIN */}
+            <Route
+                path="/login"
+                element={<Login />}
+            />
+
+            {/* ROOMS */}
+            <Route
+                path="/rooms"
+                element={token ? <Rooms /> : <Navigate to="/login" />}
+            />
+
+            {/* CHAT */}
+            <Route
+                path="/chat/:roomId"
+                element={token ? <Chat /> : <Navigate to="/login" />}
+            />
+
+            {/* fallback */}
+            <Route
+                path="*"
+                element={<Navigate to="/login" />}
+            />
+
+        </Routes>
+    );
 }
 
 export default App;

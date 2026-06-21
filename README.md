@@ -1,70 +1,143 @@
-# Getting Started with Create React App
+Frontend (chat-frontend)
+# Visão Geral
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Frontend desenvolvido em React responsável pela interface de usuário do sistema de chat em tempo real. Permite login, seleção de salas e comunicação via WebSocket com o backend.
 
-## Available Scripts
+# Tecnologias Utilizadas
+React
+React Router DOM
+Socket.IO Client
+Axios
 
-In the project directory, you can run:
+# Funcionalidades
+Login de usuário
+Listagem de salas disponíveis
+Entrada em salas específicas
+Chat em tempo real
+Exibição de mensagens enviadas e recebidas
+Integração com WebSocket
 
-### `npm start`
+# Estrutura de Páginas
+/login: autenticação de usuário
+/rooms: seleção de salas
+/chat/:roomId: interface de chat em tempo real
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+# Instalação
+npm install
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+# Execução
+npm start
 
-### `npm test`
+Frontend disponível em:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+http://localhost:3001
 
-### `npm run build`
+# Fluxo da Aplicação
+Usuário realiza login
+Backend retorna token JWT
+Token é armazenado no localStorage
+Socket.IO é inicializado com autenticação
+Usuário seleciona uma sala
+Usuário entra na sala via WebSocket
+Mensagens são enviadas e recebidas em tempo real
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+# Eventos WebSocket
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Envio:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+send_message
+join_room
 
-### `npm run eject`
+Recebimento:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+new_message
+room_users
+message_sent
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+# Observações
+O frontend não realiza persistência de dados
+Todo estado de mensagens é recebido via WebSocket
+A aplicação depende do backend estar ativo para funcionamento completo
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Introdução ao Create React App
 
-## Learn More
+Este projeto foi inicializado com o Create React App.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Scripts disponíveis
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+No diretório do projeto, você pode executar:
 
-### Code Splitting
+npm start
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Executa o aplicativo no modo de desenvolvimento.
+Abra http://localhost:3000 para visualizar no navegador.
 
-### Analyzing the Bundle Size
+A página será recarregada automaticamente quando você fizer alterações.
+Você também pode ver erros de lint no console.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+npm test
 
-### Making a Progressive Web App
+Inicia o executor de testes no modo interativo de observação.
+Consulte a seção sobre execução de testes para mais informações.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+npm run build
 
-### Advanced Configuration
+Compila o aplicativo para produção na pasta build.
+Ele empacota corretamente o React em modo de produção e otimiza a build para melhor desempenho.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+A build é minificada e os nomes dos arquivos incluem hashes.
+Seu aplicativo está pronto para ser implantado!
 
-### Deployment
+Consulte a seção sobre deploy para mais informações.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+npm run eject
 
-### `npm run build` fails to minify
+## Observação: esta é uma operação irreversível. Depois de executar eject, não é possível voltar!
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Se você não estiver satisfeito com as opções de build e configuração, pode executar eject a qualquer momento.
+Este comando removerá a dependência única de build do seu projeto.
+
+Em vez disso, ele copiará todos os arquivos de configuração e dependências transitivas (webpack, Babel, ESLint etc.) diretamente para o seu projeto, dando controle total sobre eles.
+Todos os comandos, exceto eject, continuarão funcionando, mas apontarão para os scripts copiados, permitindo personalização.
+
+Neste ponto, você está por conta própria.
+
+Você não precisa usar eject. O conjunto de funcionalidades padrão já é suficiente para projetos pequenos e médios, e você não deve se sentir obrigado a utilizá-lo.
+No entanto, entendemos que essa ferramenta não seria útil se você não pudesse personalizá-la quando necessário.
+
+## Saiba mais
+
+Você pode aprender mais na documentação do Create React App.
+
+Para aprender React, consulte a documentação oficial do React.
+
+## Divisão de código (Code Splitting)
+
+Esta seção foi movida para:
+https://facebook.github.io/create-react-app/docs/code-splitting
+
+Análise do tamanho do bundle
+
+Esta seção foi movida para:
+https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
+
+## Criando um Progressive Web App (PWA)
+
+Esta seção foi movida para:
+https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
+
+## Configuração avançada
+
+Esta seção foi movida para:
+https://facebook.github.io/create-react-app/docs/advanced-configuration
+
+## Deploy
+
+Esta seção foi movida para:
+https://facebook.github.io/create-react-app/docs/deployment
+
+## Falha ao minificar o npm run build
+
+Esta seção foi movida para:
+https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
